@@ -77,18 +77,27 @@ const problems = [
 ];
 
 const services = [
-  { title: '初回相談', price: '無料', copy: 'オンライン45分／地元対面60分・初回1回。今の仕事を聞いて、方向性を一緒に決めます。' },
+  { tier: 'entry', badge: 'まずはここから', title: '初回相談', price: '無料', copy: 'オンライン45分／地元対面60分・初回1回。今の仕事を聞いて、方向性を一緒に決めます。' },
   { title: '単発のAI活用支援', price: '90分 8,800円から', copy: '困りごと一つに絞って、その場で使える形まで一緒に作ります。' },
   { title: '講座', price: '45分 1人3,500円から', copy: '「AIで、毎日の仕事を少し楽にする」。聞いて終わりにせず、自分の仕事に当てはめて手を動かします。' },
-  { title: '伴走支援', price: '月額29,800円から', copy: '導入で終わらせず、日々の仕事で使える形になるまで隣で一緒に作ります。' },
+  { tier: 'main', badge: '本命', title: '伴走支援', price: '月額29,800円から', copy: '導入で終わらせず、日々の仕事で使える形になるまで隣で一緒に作ります。' },
   { title: '小さな自動化・仕組み作り', price: '49,800円から', copy: '既製の型に仕事を合わせるのではなく、仕事の流れに合わせた仕組みとして作ります。' },
 ];
 
 const supportCases = [
-  { label: 'CASE 01', title: '業務自動化・仕組み化', copy: 'Excel・表作業や書類作成・改訂の面倒を減らす仕組み。毎回の繰り返しを、小さく確実に軽くします。' },
-  { label: 'CASE 02', title: 'サイト制作', copy: '世界観とアニメーションのあるサイトも作れます。見るホームページから、遊びに行くホームページへ。' },
-  { label: 'CASE 03', title: 'AI活用支援', copy: 'PsycheLabなど、AIを使った制作と運用。投稿・履歴・分析までをつなぐ運用システムも構築しています。' },
-  { label: 'CASE 04・補足', title: '検索支援', copy: 'ローカルHTMLとPythonでDrive内をデータベース化するシステム。探す時間を、作る時間へ。' },
+  {
+    label: 'CASE 01・教育／学習支援',
+    title: '静岡県公立高校入試・5教科予想テスト',
+    copy: '実際に作って公開し、中学3年生に使ってもらっている学習支援アプリです。数学から始め、国語・理科・社会・英語の5教科へ広げ、問題を選んでプリントできる形まで仕上げました。使ってもらった感触は概ね好評で、現場の声を聞きながら直していく実例です。',
+    flow: ['数学', '5教科へ拡大', '問題選択', 'プリント作成'],
+    url: 'https://shizuoka-math-print.pages.dev/',
+    linkLabel: '5教科アプリを見る',
+    featured: true,
+  },
+  { label: 'CASE 02', title: '業務自動化・仕組み化', copy: 'Excel・表作業や書類作成・改訂の面倒を減らす仕組み。毎回の繰り返しを、小さく確実に軽くします。' },
+  { label: 'CASE 03', title: 'サイト制作', copy: '世界観とアニメーションのあるサイトも作れます。見るホームページから、遊びに行くホームページへ。' },
+  { label: 'CASE 04', title: 'AI活用支援', copy: 'PsycheLabなど、AIを使った制作と運用。投稿・履歴・分析までをつなぐ運用システムも構築しています。' },
+  { label: 'CASE 05・補足', title: '検索支援', copy: 'ローカルHTMLとPythonでDrive内をデータベース化するシステム。探す時間を、作る時間へ。', supplement: true },
 ];
 
 const faqs = [
@@ -125,44 +134,32 @@ const processSteps = [
       <a href="#about">ABOUT</a>
       <a href="#contact">CONTACT</a>
     </nav>
+    <details class="mobile-menu">
+      <summary aria-label="メニューを開く">メニュー</summary>
+      <nav aria-label="モバイルメニュー">
+        <a href="#support">困りごと</a>
+        <a href="#pricing">できること・料金</a>
+        <a href="#support-cases">事例・制作</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#about">プロフィール</a>
+        <a href="#contact">相談する</a>
+      </nav>
+    </details>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="shell hero-grid">
         <div>
-          <p class="kicker">藤枝・個人事業主向け AI伴走支援</p>
+          <div class="hero-eyebrow">
+            <span class="hero-fholes" aria-hidden="true"><img src={logoSrc.src} alt="" /><img class="flip" src={logoSrc.src} alt="" /></span>
+            <p class="kicker">藤枝・個人事業主向け AI伴走支援</p>
+          </div>
           <h1>面倒を、<span>仕組みに変える。</span></h1>
-          <p class="hero-copy">個人事業主の「本業以外の面倒な作業」を、AIと小さな仕組みで改善します。藤枝市・焼津市・島田市・吉田町は対面、それ以外はオンライン。隣で一緒に作り、根づくまで伴走します。</p>
+          <p class="hero-copy">個人事業主の<span class="nb">「本業以外の面倒な作業」</span>を、<span class="nb">AIと小さな仕組みで</span><span class="nb">改善します。</span><span class="nb">藤枝市・焼津市・島田市・吉田町は対面、</span><span class="nb">それ以外はオンライン。</span>隣で一緒に作り、根づくまで伴走します。</p>
           <div class="actions">
             <a class="button primary" href={lineUrl} target="_blank" rel="noopener noreferrer">LINEで初回無料相談</a>
             <a class="button" href="#pricing">料金目安を見る</a>
-          </div>
-        </div>
-        <div class="mark-stage" aria-label="SYSTEM / SOUNDのF字孔シンボル">
-          <div class="frequency" aria-hidden="true"></div>
-          <div class="mark" style={`--mark-mask:url("${logoSrc.src}")`}>
-            <svg class="orbit-svg orbit-back" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-              <ellipse cx="200" cy="60" rx="184" ry="42" pathLength="100" />
-            </svg>
-            <span class="mark-wood" aria-hidden="true"></span>
-            <svg class="orbit-svg orbit-front" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <clipPath id="orbit-front-half">
-                  <rect x="0" y="60" width="400" height="60" />
-                </clipPath>
-              </defs>
-              <ellipse cx="200" cy="60" rx="184" ry="42" pathLength="100" clip-path="url(#orbit-front-half)" />
-            </svg>
-            <svg class="orbit-svg orbit-light" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <clipPath id="orbit-light-front-half">
-                  <rect x="0" y="58" width="400" height="62" />
-                </clipPath>
-              </defs>
-              <ellipse class="orbit-light-main" cx="200" cy="60" rx="184" ry="42" pathLength="100" clip-path="url(#orbit-light-front-half)" />
-              <ellipse class="orbit-light-highlight" cx="200" cy="60" rx="184" ry="42" pathLength="100" clip-path="url(#orbit-light-front-half)" />
-            </svg>
           </div>
         </div>
       </div>
@@ -187,9 +184,9 @@ const processSteps = [
         <p class="kicker ivory-kicker">Services / Pricing</p>
         <h2>一緒にできること・料金目安</h2>
         <p class="ivory-lead">料金は目安です。詳細は相談後にお見積もりします。金額は税込、地元4市町の対面は交通費込みです。</p>
-        <div class="ivory-cards">
+        <div class="ivory-cards pricing-cards">
           {services.map((item) => (
-            <article class="ivory-card"><h3>{item.title}</h3><div class="ivory-price">{item.price}</div><p>{item.copy}</p></article>
+            <article class={`ivory-card ${item.tier ? `tier-${item.tier}` : ''}`}>{item.badge && <span class="tier-badge">{item.badge}</span>}<h3>{item.title}</h3><div class="ivory-price">{item.price}</div><p>{item.copy}</p></article>
           ))}
         </div>
       </div>
@@ -200,9 +197,21 @@ const processSteps = [
         <p class="kicker">Cases</p>
         <h2>事例・制作</h2>
         <p class="lead">作って終わりではなく、実際に回すところまで。</p>
-        <div class="ivory-cards">
+        <div class="case-cards">
           {supportCases.map((item) => (
-            <article class="dark-card"><div class="case-label">{item.label}</div><h3>{item.title}</h3><p>{item.copy}</p></article>
+            <article class={`dark-card ${item.featured ? 'case-featured' : ''} ${item.supplement ? 'case-supplement' : ''}`}>
+              <div class="case-label">{item.label}</div>
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+              {item.flow && (
+                <div class="flow case-flow" aria-label="広げた流れ">
+                  {item.flow.map((step, index) => (
+                    <><span>{step}</span>{index < item.flow.length - 1 && <i aria-hidden="true">→</i>}</>
+                  ))}
+                </div>
+              )}
+              {item.url && <a class="case-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.linkLabel}<span aria-hidden="true">↗</span></a>}
+            </article>
           ))}
         </div>
       </div>
@@ -325,6 +334,78 @@ const processSteps = [
       </div>
     </section>
 
+    <section id="tools" class="tools-section">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="kicker">Tools &amp; Environment</p>
+          <h2>使っているもの・環境</h2>
+          <p class="tools-lead">新しい道具を増やすことより、今の仕事に合うものを組み合わせて、続けられる形にすることが大事だと思っています。普段使っているものは、こんな感じです。</p>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card">
+            <p class="tool-label">AI</p>
+            <h3>考える・調べる・たたき台を作る</h3>
+            <p>相談内容の整理、文章や資料のたたき台、調べものに使っています。最終判断は人が行います。</p>
+            <ul class="tool-tags">
+              <li>ChatGPT</li>
+              <li>Muse</li>
+              <li>Gemini</li>
+              <li>Gemini API</li>
+              <li>NotebookLM</li>
+              <li>Codex</li>
+              <li>VOICEVOX</li>
+              <li>Suno</li>
+            </ul>
+          </article>
+          <article class="tool-card">
+            <p class="tool-label">開発</p>
+            <h3>小さな仕組みを作って、公開する</h3>
+            <p>Webサイトや小さな自動化を作り、実際に触れる形まで仕上げるための環境です。</p>
+            <ul class="tool-tags">
+              <li>GitHub</li>
+              <li>Codespaces</li>
+              <li>Google Apps Script（GAS）</li>
+              <li>Colab</li>
+              <li>Astro</li>
+              <li>Cloudflare Pages</li>
+              <li>Python</li>
+              <li>VBA</li>
+              <li>Claude Shell</li>
+              <li>clasp</li>
+              <li>Cloudflare Workers</li>
+              <li>GitHub Pages</li>
+              <li>HTML / CSS / JavaScript</li>
+              <li>TypeScript</li>
+            </ul>
+          </article>
+          <article class="tool-card">
+            <p class="tool-label">仕事</p>
+            <h3>資料を共有し、相談を受け付ける</h3>
+            <p>ファイル共有や文書作成、相談の入口づくりに使っています。相手が普段使っている道具に合わせます。</p>
+            <ul class="tool-tags">
+              <li>Googleドライブ</li>
+              <li>Notion</li>
+              <li>Office系</li>
+              <li>LINE公式アカウント</li>
+              <li>Excel・スプレッドシート</li>
+              <li>Googleカレンダー</li>
+            </ul>
+          </article>
+          <article class="tool-card">
+            <p class="tool-label">発信</p>
+            <h3>作ったものと、仕事の様子を伝える</h3>
+            <p>制作の記録や日々の発信に使っています。リンク先が分かりやすい形を心がけています。</p>
+            <ul class="tool-tags">
+              <li>Threads</li>
+              <li>Instagram</li>
+              <li>note</li>
+              <li>lit.link</li>
+              <li>Remotion</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section id="faq" class="ivory-section">
       <div class="shell">
@@ -342,7 +423,7 @@ const processSteps = [
       <div class="shell two-column">
         <div>
           <p class="kicker">Contact</p>
-          <h2>まずはLINEから、<br />初回無料相談へ。</h2>
+          <h2><span class="nb">まずはLINEから、</span><br /><span class="nb">初回無料相談へ。</span></h2>
           <p class="muted">決まっていなくても大丈夫です。「工事です。報告書が面倒です」くらいで、今の仕事を聞かせてください。オンライン45分／地元対面60分・初回1回です。</p>
         </div>
         <div class="contact-box">
@@ -373,6 +454,8 @@ const processSteps = [
       </div>
     </div>
   </dialog>
+
+  <a class="sticky-cta" href={lineUrl} target="_blank" rel="noopener noreferrer">LINEで初回無料相談</a>
 
   <footer><div class="shell"><strong>永谷悟郎｜藤枝・仕事のAI伴走支援</strong><br />藤枝市・焼津市・島田市・吉田町は対面、それ以外はオンライン<br />© SYSTEM / SOUND — Goro Nagaya</div></footer>
 </BaseLayout>
@@ -423,17 +506,93 @@ const processSteps = [
   .hero{min-height:100svh;display:grid;place-items:center;padding:120px 0 72px;overflow:hidden;background:radial-gradient(circle at 70% 45%,rgba(110,61,36,.18),transparent 35%),linear-gradient(180deg,#0b0b0c,#111113)}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:64px}.hero h1{margin:0;font-size:clamp(2.8rem,7vw,6.5rem);line-height:1.03}.hero h1 span{display:block;color:var(--color-wood)}.hero-copy{max-width:680px;margin:26px 0;color:#d7d0c6;font-size:clamp(1rem,1.5vw,1.18rem)}
   .actions{display:flex;flex-wrap:wrap;gap:12px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid var(--color-ivory);text-decoration:none;font-weight:700}.button.primary{background:var(--color-ivory);color:var(--color-stage)}.button.line{background:#06c755;border-color:#06c755;color:#07170c}
-  .mark-stage{position:relative;display:grid;place-items:center;min-height:620px}.mark{position:relative;width:min(270px,62vw);aspect-ratio:237.806/827.353;isolation:isolate}.mark-wood{position:absolute;z-index:2;inset:0;background:linear-gradient(102deg,rgba(255,225,174,.2),transparent 18% 61%,rgba(255,235,194,.22) 73%,transparent 88%),repeating-linear-gradient(87deg,#8c4d2d 0 5px,#a96034 6px 12px,#c9844d 13px 19px,#a55c32 20px 27px,#d19559 28px 34px);-webkit-mask-image:var(--mark-mask);mask-image:var(--mark-mask);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}.mark-wood::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,15,8,.18),transparent 20% 58%,rgba(255,224,173,.18) 72%,transparent 88%);mix-blend-mode:soft-light}.orbit-svg{position:absolute;left:50%;top:51%;width:132%;height:13.2%;translate:-50% -50%;overflow:visible;transform:rotate(-7deg)}.orbit-svg ellipse{fill:none}.orbit-back{z-index:1}.orbit-back ellipse{stroke:rgba(242,237,227,.12);stroke-width:1.25}.orbit-front{z-index:4}.orbit-front ellipse{stroke:rgba(242,237,227,.27);stroke-width:1.55}.orbit-light{z-index:5}.orbit-light-main,.orbit-light-highlight{stroke-dasharray:20 80;stroke-linecap:round;animation:orbit-run 8.8s linear infinite}.orbit-light-main{stroke:#a93249;stroke-width:6;filter:drop-shadow(0 0 2px rgba(122,31,43,.5))}.orbit-light-highlight{stroke:rgba(255,206,214,.8);stroke-width:1.5;stroke-dasharray:10 90;animation-delay:-.18s}.frequency{position:absolute;inset:15% -20%;opacity:.16;background:repeating-radial-gradient(ellipse at center,transparent 0 24px,rgba(242,237,227,.25) 25px 26px,transparent 27px 48px);animation:breathe 6s ease-in-out infinite}
   .story-grid,.two-column{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}.story-visual{position:sticky;top:120px;min-height:460px;overflow:hidden;border:1px solid var(--color-line);background:radial-gradient(circle at 50% 42%,rgba(122,31,43,.14),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.018),rgba(255,255,255,.004))}.story-frequency{position:absolute;inset:48px 38px 102px}.frequency-ring{position:absolute;left:50%;top:50%;translate:-50% -50%;border:1px solid rgba(242,237,227,.15);border-radius:50%}.ring-1{width:28%;height:14%}.ring-2{width:48%;height:27%}.ring-3{width:70%;height:43%}.ring-4{width:94%;height:62%;border-color:rgba(242,237,227,.09)}.frequency-sweep{position:absolute;left:3%;right:3%;top:50%;height:2px;background:linear-gradient(90deg,transparent,rgba(122,31,43,.18),rgba(184,73,91,.86),rgba(224,139,150,.72),rgba(122,31,43,.18),transparent);transform-origin:center;animation:signal-sweep 6s ease-in-out infinite}.story-cycle{position:absolute;left:30px;right:30px;bottom:28px;display:flex;align-items:center;justify-content:center;gap:14px;color:var(--color-muted);font-size:.68rem;letter-spacing:.16em}.story-cycle i{font-style:normal;color:var(--color-wine)}.lead{font-size:clamp(1.1rem,2vw,1.45rem);color:var(--color-ivory)}
   .works-section{background:linear-gradient(180deg,var(--color-stage),#101012)}.section-heading{max-width:760px;margin-bottom:52px}.section-heading.compact{max-width:650px}.works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.work-card{min-height:390px;padding:28px;border:1px solid var(--color-line);background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.005));display:flex;flex-direction:column}.work-meta{display:flex;justify-content:space-between;gap:16px;color:var(--color-muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}.work-meta span:last-child{color:var(--color-wood);text-align:right}.work-category{margin:42px 0 12px;color:var(--color-muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.1em}.work-card h3,.private-grid h3,.process-card h3{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.45;margin:0 0 16px}.flow{margin-top:auto;padding-top:24px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--color-muted);font-size:.72rem}.flow span{padding:6px 8px;border:1px solid var(--color-line)}.flow i{font-style:normal;color:var(--color-wine)}.work-link{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:16px 0 0;border-top:1px solid var(--color-line);color:var(--color-ivory);font-size:.78rem;text-decoration:none;letter-spacing:.04em}.work-link span{color:var(--color-wood);font-size:1rem}.work-link:hover{text-decoration:underline;text-underline-offset:4px}.preview-trigger{width:100%;border-right:0;border-bottom:0;border-left:0;background:transparent;font:inherit;cursor:pointer;text-align:left}.private-cases{margin-top:64px;padding-top:32px;border-top:1px solid var(--color-line)}.private-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.private-grid article{padding:24px;border-left:2px solid var(--color-wine);background:var(--color-panel)}.private-grid article>span{font-size:.72rem;color:var(--color-wood);text-transform:uppercase;letter-spacing:.1em}.private-preview{max-width:520px;margin-top:28px}
   .preview-dialog{width:min(1120px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);padding:0;border:0;background:transparent;color:var(--color-ivory)}.preview-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}.preview-panel{overflow:auto;max-height:calc(100vh - 32px);padding:26px;border:1px solid rgba(242,237,227,.18);background:#0d0d0f;box-shadow:0 30px 90px rgba(0,0,0,.55)}.preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:20px}.preview-head .kicker{margin-bottom:8px}.preview-head h2{margin:0;font-size:clamp(1.25rem,3vw,2rem)}.preview-close{flex:0 0 auto;width:44px;height:44px;border:1px solid var(--color-line);background:transparent;color:var(--color-ivory);font-size:1.8rem;line-height:1;cursor:pointer}.preview-image{display:block;width:100%;max-height:68vh;object-fit:contain;background:#0b0b0c;border:1px solid var(--color-line)}.preview-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px}.preview-foot p{margin:0;color:var(--color-muted);font-size:.82rem}.preview-external[hidden]{display:none}
   .process-section{background:#0d0d0f}.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--color-line);border-left:1px solid var(--color-line)}.process-card{min-height:290px;padding:28px;border-right:1px solid var(--color-line);border-bottom:1px solid var(--color-line)}.process-card>div{display:flex;justify-content:space-between;margin-bottom:54px}.process-card span{font-size:1.4rem;color:var(--color-wood)}.process-card small{color:var(--color-muted);text-transform:uppercase;letter-spacing:.12em}
   dl{margin:36px 0 0}.fact{display:grid;grid-template-columns:130px 1fr;padding:15px 0;border-top:1px solid var(--color-line)}dt{color:var(--color-muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}dd{margin:0}.contact-box{padding:36px;border:1px solid var(--color-line);background:var(--color-panel)}.contact-list{display:grid;gap:10px;margin:26px 0}.qr-link{display:block;width:min(220px,100%);margin:0 0 20px}.line-qr{width:100%;height:auto;border-radius:8px;background:#fff;padding:8px}footer{padding:32px 0;color:var(--color-muted);border-top:1px solid var(--color-line)}
-  @keyframes orbit-run{to{stroke-dashoffset:-100}}
-  @keyframes breathe{50%{transform:scale(1.025);opacity:.23}}
   @keyframes signal-sweep{0%,100%{transform:scaleX(.66);opacity:.32}50%{transform:scaleX(1);opacity:.92}}
-  @media(max-width:900px){nav{display:none}.hero-grid,.story-grid,.two-column{grid-template-columns:1fr}.mark-stage{min-height:460px;order:-1}.mark{width:180px}.orbit-svg{width:140%;height:14.5%}.story-visual{position:relative;top:auto;min-height:320px}.story-frequency{inset:36px 24px 88px}.fact{grid-template-columns:1fr;gap:4px}.process-grid{grid-template-columns:repeat(2,1fr)}.preview-foot{align-items:flex-start;flex-direction:column}}
+  @media(max-width:900px){nav{display:none}.hero-grid,.story-grid,.two-column{grid-template-columns:1fr}.story-visual{position:relative;top:auto;min-height:320px}.story-frequency{inset:36px 24px 88px}.fact{grid-template-columns:1fr;gap:4px}.process-grid{grid-template-columns:repeat(2,1fr)}.preview-foot{align-items:flex-start;flex-direction:column}}
   @media(max-width:640px){.works-grid,.private-grid,.process-grid{grid-template-columns:1fr}.work-card{min-height:350px}.process-card{min-height:auto}.process-card>div{margin-bottom:32px}.story-cycle{left:18px;right:18px;gap:9px;font-size:.6rem}.preview-panel{padding:18px}.preview-image{max-height:60vh}}
   .ivory-section{background:#f2ebdd;color:#141210;border-top:0}.ivory-alt{background:#eadfc6}.ivory-kicker{color:#7a1f2b}.ivory-lead{color:#5a4a2a;line-height:1.8;margin-bottom:32px}.ivory-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.ivory-card{background:#fffdf7;border:1px solid #e2d5b8;border-radius:20px;padding:30px;box-shadow:0 10px 28px rgba(80,60,20,.08)}.ivory-card h3{font-size:1.35rem;margin:12px 0 10px}.ivory-card p{color:#444;line-height:1.8}.ivory-icon{font-size:2.4rem}.ivory-price{font-size:1.6rem;font-weight:900;color:#7a1f2b}.support-cases{background:#0b0b0c}.dark-card{background:#171512;border:1px solid #333;border-radius:20px;padding:30px}.dark-card h3{font-size:1.35rem;margin:12px 0 10px}.dark-card p{color:#d8cbb2;line-height:1.8}.case-label{color:#fbcf88;font-weight:900;letter-spacing:.12em}.faq-list{display:grid;gap:14px}.faq-item{background:#fffdf7;border:1px solid #e2d5b8;border-radius:16px;padding:22px 26px}.faq-item summary{font-weight:800;cursor:pointer}.faq-item p{color:#444;line-height:1.8}
-  @media(prefers-reduced-motion:reduce){.orbit-light-main,.orbit-light-highlight,.frequency,.frequency-sweep{animation:none}.orbit-light-main,.orbit-light-highlight{display:none}}
+  @media(prefers-reduced-motion:reduce){.frequency-sweep{animation:none}}
+
+  /* 2026-12-29 audit fixes: hierarchy, mobile hero, slim f-hole */
+  .nb{white-space:nowrap}
+  h2,h3{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,5.2rem)}
+  .hero h1 span{white-space:nowrap}
+  .mobile-menu{display:none}
+  .sticky-cta{display:none}
+  .pricing-cards{grid-template-columns:repeat(6,1fr)}
+  .pricing-cards .ivory-card{grid-column:span 2;display:flex;flex-direction:column}
+  .pricing-cards .tier-main,.pricing-cards .ivory-card:last-child{grid-column:span 3}
+  .pricing-cards .tier-entry{border:2px solid #7a1f2b;background:#fff8ec}
+  .pricing-cards .tier-main{background:#171512;color:#f2ebdd;border-color:#171512}
+  .pricing-cards .tier-main p{color:#d8cbb2}
+  .pricing-cards .tier-main .ivory-price{color:#fbcf88}
+  .tier-badge{align-self:flex-start;padding:3px 12px;border-radius:999px;background:#7a1f2b;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em}
+  .tier-main .tier-badge{background:#fbcf88;color:#171512}
+  .ivory-price{white-space:nowrap;font-size:clamp(1.25rem,2vw,1.6rem);margin-top:auto;padding-top:8px}
+  .pricing-cards .ivory-card p{margin-bottom:0}
+  .case-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .case-featured{grid-column:span 3;padding:40px;border-color:#7a1f2b;background:linear-gradient(120deg,#1d1712,#171512 55%);box-shadow:inset 4px 0 0 #7a1f2b}
+  .case-featured h3{font-size:clamp(1.6rem,3vw,2.3rem);max-width:22em}
+  .case-featured p{max-width:52em;font-size:1.05rem}
+  .case-flow{margin-top:22px;padding-top:0}
+  .case-link{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:12px 20px;border:1px solid #fbcf88;color:#fbcf88;text-decoration:none;font-weight:800}
+  .case-link:hover{background:#fbcf88;color:#171512}
+  .case-supplement{grid-column:span 3;padding:20px 30px;display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;background:transparent;border-style:dashed}
+  .case-supplement h3{font-size:1.05rem;margin:0}
+  .case-supplement p{margin:0;font-size:.92rem}
+  @media(max-width:900px){
+    header nav{display:none}
+    .mobile-menu{display:block;position:relative}
+    .mobile-menu summary{list-style:none;cursor:pointer;padding:9px 16px;border:1px solid var(--color-line);border-radius:999px;font-size:.82rem;font-weight:700}
+    .mobile-menu summary::-webkit-details-marker{display:none}
+    .mobile-menu nav{display:grid;position:absolute;right:0;top:calc(100% + 12px);min-width:230px;padding:10px;background:#141416;border:1px solid var(--color-line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+    .mobile-menu nav a{padding:12px 14px;border-radius:10px;color:var(--color-ivory);font-size:.95rem}
+    .mobile-menu nav a:hover{background:rgba(242,237,227,.08)}
+    .hero{min-height:auto;padding:104px 0 56px}
+    .hero-grid{gap:28px}
+    .pricing-cards{grid-template-columns:1fr 1fr}
+    .pricing-cards .ivory-card,.pricing-cards .tier-main,.pricing-cards .ivory-card:last-child{grid-column:span 1}
+    .pricing-cards .tier-entry{grid-column:span 2}
+    .case-cards{grid-template-columns:1fr}
+    .case-featured,.case-supplement{grid-column:span 1}
+    .case-featured{padding:30px}
+    .case-supplement{display:block}
+  }
+  @media(max-width:640px){
+    .hero h1{font-size:clamp(2.35rem,11.5vw,3rem)}
+    .hero-copy{margin:18px 0 22px}
+    .actions .button{flex:1 1 100%}
+    .pricing-cards{grid-template-columns:1fr}
+    .pricing-cards .tier-entry{grid-column:span 1}
+    .sticky-cta{display:flex;position:fixed;z-index:30;left:16px;right:16px;bottom:14px;min-height:54px;align-items:center;justify-content:center;border-radius:999px;background:#06c755;color:#07170c;font-weight:900;text-decoration:none;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+    footer{padding-bottom:96px}
+  }
+
+  /* F-hole as a small icon only */
+  .hero{min-height:92svh;padding:128px 0 80px;background:radial-gradient(circle at 82% 22%,rgba(199,119,50,.16),transparent 34%),radial-gradient(circle at 12% 88%,rgba(122,31,43,.14),transparent 32%),linear-gradient(180deg,#0b0b0c,#111113)}
+  .hero-grid{grid-template-columns:minmax(0,900px);gap:0}
+  .hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .hero-eyebrow .kicker{margin:0}
+  .hero-fholes{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(251,207,136,.28);border-radius:999px;background:rgba(251,207,136,.06)}
+  .hero-fholes img{display:block;width:13px;height:44px;object-fit:contain}
+  .hero-fholes .flip{transform:scaleX(-1)}
+  .brand img{width:15px;height:44px}
+  @media(max-width:900px){.hero{min-height:auto;padding:104px 0 56px}.hero-eyebrow{gap:12px;margin-bottom:22px}.hero-fholes{padding:6px 9px}.hero-fholes img{width:11px;height:38px}}
+
+  /* Tools & environment */
+  .tools-section{background:#0d0d0f}
+  .tools-lead{max-width:52em;color:#d8cbb2;line-height:1.9}
+  .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .tool-card{padding:32px;border:1px solid #333;border-radius:20px;background:#171512}
+  .tool-label{margin:0 0 10px;color:#fbcf88;font-weight:900;letter-spacing:.12em}
+  .tool-card h3{margin:0 0 12px;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.45}
+  .tool-card p:not(.tool-label){margin:0;color:#d8cbb2;line-height:1.85}
+  .tool-tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+  .tool-tags li{padding:7px 12px;border:1px solid rgba(251,207,136,.35);border-radius:999px;color:#f2ebdd;font-size:.88rem;line-height:1.35;background:rgba(251,207,136,.06)}
+  @media(max-width:760px){.tools-grid{grid-template-columns:1fr}.tool-card{padding:26px}}
 </style>
