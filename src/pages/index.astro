@@ -70,10 +70,19 @@ const featuredWorks = [
   },
 ];
 
+const workSupport = [
+  '発信を続けやすくする運用支援へ',
+  '手作業の繰り返しを減らす自動化へ',
+  '個人事業主の意思決定を軽くする支援へ',
+  '制作を続けられる流れづくりへ',
+  '役割分担とレビューで止まらない運用へ',
+  '作って終わりにしない、販売までの伴走へ',
+];
+
 const problems = [
-  { icon: '🔧', title: '工事', copy: '現場が終わって、やっと帰れるはずなのに、報告書や見積書が残っている。写真整理や書類作成を、AIと仕組みで軽くします。' },
-  { icon: '✂️', title: '美容', copy: '施術と片付けが終わってから、告知文やSNS投稿を毎回ゼロから書く。たたき台作りを仕組み化して、発信を続けやすくします。' },
-  { icon: '🍳', title: '飲食', copy: '営業後に仕入れメモの転記やメニュー作りが残る。表への転記や文章作りを減らして、本業に集中できる時間を増やします。' },
+  { icon: 'wrench', title: '工事', copy: '現場が終わって、やっと帰れるはずなのに、報告書や見積書が残っている。写真整理や書類作成を、AIと仕組みで軽くします。' },
+  { icon: 'scissors', title: '美容', copy: '施術と片付けが終わってから、告知文やSNS投稿を毎回ゼロから書く。たたき台作りを仕組み化して、発信を続けやすくします。' },
+  { icon: 'pot', title: '飲食', copy: '営業後に仕入れメモの転記やメニュー作りが残る。表への転記や文章作りを減らして、本業に集中できる時間を増やします。' },
 ];
 
 const services = [
@@ -93,11 +102,12 @@ const supportCases = [
     url: 'https://shizuoka-math-print.pages.dev/',
     linkLabel: '5教科アプリを見る',
     featured: true,
+    visual: 'exam',
   },
-  { label: 'CASE 02', title: '業務自動化・仕組み化', copy: 'Excel・表作業や書類作成・改訂の面倒を減らす仕組み。毎回の繰り返しを、小さく確実に軽くします。' },
-  { label: 'CASE 03', title: 'サイト制作', copy: '世界観とアニメーションのあるサイトも作れます。見るホームページから、遊びに行くホームページへ。' },
-  { label: 'CASE 04', title: 'AI活用支援', copy: 'PsycheLabなど、AIを使った制作と運用。投稿・履歴・分析までをつなぐ運用システムも構築しています。' },
-  { label: 'CASE 05・補足', title: '検索支援', copy: 'ローカルHTMLとPythonでDrive内をデータベース化するシステム。探す時間を、作る時間へ。', supplement: true },
+  { label: 'CASE 02', title: '業務自動化・仕組み化', copy: 'Excel・表作業や書類作成・改訂の面倒を減らす仕組み。毎回の繰り返しを、小さく確実に軽くします。', visual: 'table', flow: ['転記', '集計', '確認'] },
+  { label: 'CASE 03', title: 'サイト制作', copy: '世界観とアニメーションのあるサイトも作れます。見るホームページから、遊びに行くホームページへ。', visual: 'site', flow: ['世界観', '導線', '公開'] },
+  { label: 'CASE 04', title: 'AI活用支援', copy: 'PsycheLabなど、AIを使った制作と運用。投稿・履歴・分析までをつなぐ運用システムも構築しています。', visual: 'chat', flow: ['相談', '下書き', '運用'] },
+  { label: 'CASE 05・補足', title: '検索支援', copy: 'ローカルHTMLとPythonでDrive内をデータベース化するシステム。探す時間を、作る時間へ。', supplement: true, visual: 'search' },
 ];
 
 const faqs = [
@@ -105,6 +115,10 @@ const faqs = [
   { q: '初回相談では何をしますか？', a: 'オンライン45分／地元対面60分で、今の作業を聞き、AIで楽にできる部分と方向性を整理します。' },
   { q: '対応地域はどこですか？', a: '藤枝市・焼津市・島田市・吉田町は対面、それ以外はオンラインで対応します。' },
   { q: '料金は確定ですか？', a: '掲載は目安です。金額は税込、地元4市町の対面は交通費込みで、詳細は相談後にお見積もりします。' },
+  { q: 'AIを使ったことがなくても大丈夫ですか？', a: '大丈夫です。道具の名前からではなく、今の作業のどこが面倒かから一緒に整理します。スマホだけでも始められる形を考えます。' },
+  { q: '顧客情報や金額をAIに渡すのが心配です。', a: '大事な情報は手元で処理し、AIに渡す範囲を決めて使います。名前や金額を伏せて下書きを作る、専用アプリで自動化するなど、情報漏洩に配慮した形も選べます。パスワードや口座情報をお預かりすることはありません。' },
+  { q: '今使っているExcelやLINEのままでもいいですか？', a: 'はい。既製の型に仕事を合わせるのではなく、今の道具と仕事の流れに合わせた仕組みとして作ります。' },
+  { q: '講座だけの参加もできますか？', a: 'できます。1回45分で、聞いて終わりにせず自分の仕事に当てはめて手を動かす時間を入れています。地元対面・オンラインのどちらでも対応します。' },
 ];
 
 const processSteps = [
@@ -173,7 +187,14 @@ const processSteps = [
         <p class="ivory-lead">本業は好きなのに、本業以外の作業に時間を取られていませんか。</p>
         <div class="ivory-cards">
           {problems.map((item) => (
-            <article class="ivory-card"><div class="ivory-icon" aria-hidden="true">{item.icon}</div><h3>{item.title}</h3><p>{item.copy}</p></article>
+            <article class="ivory-card">
+              <div class="ivory-icon" aria-hidden="true">
+                {item.icon === 'wrench' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>}
+                {item.icon === 'scissors' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>}
+                {item.icon === 'pot' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v3a8 8 0 0 1-16 0v-3Z"/><path d="M2 10h20M9 6c0-1.5 1.5-1.5 1.5-3M14 6c0-1.5 1.5-1.5 1.5-3"/></svg>}
+              </div>
+              <h3>{item.title}</h3><p>{item.copy}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -200,6 +221,42 @@ const processSteps = [
         <div class="case-cards">
           {supportCases.map((item) => (
             <article class={`dark-card ${item.featured ? 'case-featured' : ''} ${item.supplement ? 'case-supplement' : ''}`}>
+              <div class={`case-visual visual-${item.visual}`} aria-hidden="true">
+                {item.visual === 'exam' && (
+                  <div class="mock mock-exam">
+                    <div class="mock-bar"><i></i><i></i><i></i><span>5教科予想テスト</span></div>
+                    <div class="mock-subjects"><span>国語</span><span>数学</span><span>理科</span><span>社会</span><span>英語</span></div>
+                    <div class="mock-sheet"><b></b><b class="w70"></b><b class="w85"></b><b class="w55"></b></div>
+                    <div class="mock-print">問題を選んでプリント</div>
+                  </div>
+                )}
+                {item.visual === 'table' && (
+                  <div class="mock mock-table">
+                    <div class="mock-row head"><i></i><i></i><i></i></div>
+                    <div class="mock-row"><i></i><i class="done"></i><i></i></div>
+                    <div class="mock-row"><i></i><i></i><i class="done"></i></div>
+                    <div class="mock-row"><i class="done"></i><i></i><i></i></div>
+                  </div>
+                )}
+                {item.visual === 'site' && (
+                  <div class="mock mock-site">
+                    <div class="mock-bar"><i></i><i></i><i></i></div>
+                    <div class="mock-hero"><b></b><b class="w60"></b><span></span></div>
+                    <div class="mock-cards"><i></i><i></i><i></i></div>
+                  </div>
+                )}
+                {item.visual === 'chat' && (
+                  <div class="mock mock-chat">
+                    <div class="bubble left w75"></div>
+                    <div class="bubble right w60"></div>
+                    <div class="bubble left w85"></div>
+                    <div class="bubble right accent w45"></div>
+                  </div>
+                )}
+                {item.visual === 'search' && (
+                  <div class="mock mock-search"><span class="search-pill">Drive内を検索</span><i></i><i class="w70"></i></div>
+                )}
+              </div>
               <div class="case-label">{item.label}</div>
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
@@ -245,17 +302,18 @@ const processSteps = [
     <section id="works" class="works-section">
       <div class="shell">
         <div class="section-heading">
-          <p class="kicker">Featured Works</p>
-          <h2>作ったものではなく、<br />変えた流れを見る。</h2>
-          <p class="lead">公開準備中のものを含め、現在取り組んでいる代表事例です。詳細ページを持たない案件は、概要図をフローティング表示して内容を確認できます。</p>
+          <p class="kicker">Evidence / Featured Works</p>
+          <h2>支援の裏付けになる、<br />制作と運用の記録。</h2>
+          <p class="lead">個人事業主の困りごとを仕組みに変えるための、実際に作って回してきた記録です。各カードに、支援へどうつながるかを添えています。詳細ページを持たない案件は、概要図を表示して内容を確認できます。</p>
         </div>
         <div class="works-grid">
-          {featuredWorks.map((work) => (
+          {featuredWorks.map((work, workIndex) => (
             <article class="work-card">
               <div class="work-meta"><span>{work.number}</span><span>{work.status}</span></div>
               <p class="work-category">{work.category}</p>
               <h3>{work.title}</h3>
               <p>{work.copy}</p>
+              <p class="work-support"><span>支援へのつながり</span>{workSupport[workIndex]}</p>
               <div class="flow" aria-label="処理の流れ">
                 {work.flow.map((item, index) => (
                   <><span>{item}</span>{index < work.flow.length - 1 && <i aria-hidden="true">→</i>}</>
@@ -277,6 +335,8 @@ const processSteps = [
         </div>
         <div class="private-cases">
           <p class="kicker">Anonymous Business Cases</p>
+          <h3 class="private-title">実務で設計・開発した業務支援システム（匿名化）</h3>
+          <p class="private-lead">勤務先や顧客が特定できる情報は出さず、機能だけを再現した事例です。書類作成・検索・構成設計など、現場の繰り返し作業を軽くする仕組みづくりの裏付けです。</p>
           <div class="private-grid">
             <article><span>Built / Anonymized</span><h3>工事情報から、仕様書・体制表・工程表などをまとめて生成。</h3><p>固有名詞・内部情報・実データを除き、工事仕様書作成プラットフォームの機能だけを再現しています。</p></article>
             <article><span>Built / Anonymized</span><h3>共有ストレージの技術資料を、収集・解析して検索DBへ。</h3><p>技術・保守資料を横断して探せるよう、文書抽出・タグ・確認状況を整理する仕組みです。</p></article>
@@ -431,6 +491,10 @@ const processSteps = [
           <div class="contact-list">
             <span>藤枝市・焼津市・島田市・吉田町は対面、それ以外はオンライン</span>
             <span>ご相談はLINE公式アカウントからお願いします。</span>
+          </div>
+          <div class="contact-qr">
+            <a class="qr-link" href={lineUrl} target="_blank" rel="noopener noreferrer" aria-label="LINE公式アカウントを開く"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 232" class="line-qr-svg" role="img" aria-label="LINE公式アカウントのQRコード"><g transform="scale(8)"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#141210" d="M2 2.5h7m1 0h2m2 0h2m4 0h7m-25 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h2m7 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h3m1 0h1m-14 1h1m2 0h7m2 0h3m2 0h1m2 0h1m1 0h3m-25 1h1m3 0h1m2 0h1m1 0h2m1 0h1m6 0h5m-24 1h3m1 0h1m1 0h2m2 0h2m2 0h4m2 0h2m2 0h1m-23 1h2m1 0h1m1 0h5m2 0h2m2 0h7m-25 1h1m1 0h2m1 0h2m2 0h5m2 0h1m1 0h2m4 0h1m-25 1h1m1 0h2m6 0h1m2 0h3m4 0h1m2 0h1m-24 1h3m1 0h1m1 0h1m4 0h2m1 0h2m1 0h1m2 0h5m-25 1h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m4 0h1m1 0h2m1 0h1m-25 1h1m1 0h1m2 0h2m1 0h3m4 0h6m1 0h2m-16 1h6m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h2m2 0h5m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h6m2 0h2m-25 1h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h1m4 0h2m-25 1h1m1 0h3m1 0h1m5 0h1m1 0h1m2 0h1m2 0h5m-25 1h1m5 0h1m2 0h2m8 0h2m1 0h3m-25 1h7m1 0h3m1 0h3m1 0h2m3 0h1m2 0h1"/></g></svg></a>
+            <p>スマホのカメラで読み取ると、LINE公式アカウントが開きます。<span class="pc-only"><br />パソコンで見ている方は、こちらが早いです。</span></p>
           </div>
           <a class="button line" href={lineUrl} target="_blank" rel="noopener noreferrer">LINEで初回無料相談</a>
         </div>
@@ -595,4 +659,82 @@ const processSteps = [
   .tool-tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
   .tool-tags li{padding:7px 12px;border:1px solid rgba(251,207,136,.35);border-radius:999px;color:#f2ebdd;font-size:.88rem;line-height:1.35;background:rgba(251,207,136,.06)}
   @media(max-width:760px){.tools-grid{grid-template-columns:1fr}.tool-card{padding:26px}}
+
+  /* 2026-12-29 pro polish: unified radius/buttons/headings, case visuals, QR */
+  :root{--radius-card:18px;--radius-pill:999px;--line-green:#06c755}
+  h2{font-size:clamp(1.9rem,3.6vw,3.1rem)}
+  .button{border-radius:var(--radius-pill);min-height:52px;padding:0 26px;transition:transform .18s ease,background .18s ease,color .18s ease}
+  .button:hover{transform:translateY(-1px)}
+  .button.primary,.button.line{background:var(--line-green);border-color:var(--line-green);color:#07170c}
+  .button.primary:hover,.button.line:hover{background:#05b34c;border-color:#05b34c}
+  .case-link{border-radius:var(--radius-pill)}
+  .ivory-card,.dark-card,.tool-card,.faq-item{border-radius:var(--radius-card)}
+  .work-card{border-radius:var(--radius-card);padding:30px}
+  .private-grid article{border-radius:var(--radius-card);padding:26px}
+  .process-grid{border-radius:var(--radius-card);overflow:hidden}
+  .story-visual{border-radius:var(--radius-card)}
+  .contact-box{border-radius:var(--radius-card)}
+  .preview-panel{border-radius:var(--radius-card)}
+  .ivory-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(122,31,43,.08);color:#7a1f2b;font-size:0}
+  .ivory-icon svg{width:28px;height:28px}
+  .ivory-card h3{margin-top:16px}
+  /* case visuals */
+  .case-visual{margin:0 0 22px;border:1px solid rgba(251,207,136,.22);border-radius:14px;background:linear-gradient(150deg,rgba(251,207,136,.09),rgba(255,255,255,.02) 55%);padding:16px;overflow:hidden}
+  .mock{display:grid;gap:10px}
+  .mock-bar{display:flex;align-items:center;gap:6px}
+  .mock-bar i{width:9px;height:9px;border-radius:50%;background:rgba(242,235,221,.35)}
+  .mock-bar i:first-child{background:#b8495b}
+  .mock-bar span{margin-left:8px;color:#fbcf88;font-size:.78rem;font-weight:800;letter-spacing:.06em}
+  .mock-subjects{display:flex;flex-wrap:wrap;gap:7px}
+  .mock-subjects span{padding:5px 13px;border:1px solid rgba(251,207,136,.45);border-radius:999px;color:#f2ebdd;font-size:.82rem;font-weight:700;background:rgba(251,207,136,.07)}
+  .mock-sheet{display:grid;gap:7px;padding:14px;border-radius:10px;background:#fffdf7}
+  .mock-sheet b{display:block;height:9px;border-radius:99px;background:#d9cdb2;width:92%}
+  .mock-sheet .w70{width:70%}.mock-sheet .w85{width:85%}.mock-sheet .w55{width:55%}
+  .mock-print{justify-self:start;padding:7px 16px;border-radius:999px;background:#7a1f2b;color:#fff;font-size:.8rem;font-weight:800}
+  .mock-table{gap:8px}
+  .mock-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+  .mock-row i{height:20px;border-radius:6px;background:rgba(242,235,221,.14)}
+  .mock-row.head i{background:rgba(251,207,136,.4)}
+  .mock-row i.done{background:rgba(6,199,85,.55)}
+  .mock-hero{display:grid;gap:8px;padding:16px;border-radius:10px;background:linear-gradient(130deg,rgba(122,31,43,.35),rgba(199,119,50,.18))}
+  .mock-hero b{display:block;height:14px;width:78%;border-radius:99px;background:rgba(242,235,221,.85)}
+  .mock-hero .w60{width:56%;height:10px;background:rgba(242,235,221,.45)}
+  .mock-hero span{width:96px;height:26px;border-radius:999px;background:var(--line-green)}
+  .mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .mock-cards i{height:44px;border-radius:9px;background:rgba(242,235,221,.13);border:1px solid rgba(242,235,221,.12)}
+  .mock-chat{gap:9px}
+  .bubble{height:26px;border-radius:14px;background:rgba(242,235,221,.16)}
+  .bubble.right{justify-self:end;background:rgba(251,207,136,.3)}
+  .bubble.accent{background:rgba(6,199,85,.55)}
+  .w75{width:75%}.w60{width:60%}.w85{width:85%}.w45{width:45%}
+  .case-supplement .case-visual{margin:0;padding:12px 16px;flex:0 1 340px}
+  .mock-search{display:flex;align-items:center;gap:12px}
+  .search-pill{padding:7px 16px;border:1px solid rgba(251,207,136,.5);border-radius:999px;color:#fbcf88;font-size:.82rem;font-weight:800;white-space:nowrap}
+  .mock-search i{height:10px;flex:1;border-radius:99px;background:rgba(242,235,221,.18)}
+  .mock-search i.w70{flex:.6}
+  .case-featured .case-visual{max-width:640px}
+  /* works as evidence */
+  .work-support{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0;color:#fbcf88;font-size:.88rem;font-weight:700}
+  .work-support span{padding:3px 11px;border:1px solid rgba(251,207,136,.4);border-radius:999px;font-size:.72rem;letter-spacing:.08em;color:#f2ebdd}
+  .private-title{margin:0 0 10px;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+  .private-lead{max-width:52em;margin:0 0 26px;color:var(--color-muted);line-height:1.85}
+  /* FAQ */
+  .faq-item summary{display:flex;justify-content:space-between;gap:16px;list-style:none}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";color:#7a1f2b;font-size:1.25rem;line-height:1.2}
+  .faq-item[open] summary::after{content:"−"}
+  .faq-item p{margin-bottom:2px}
+  /* contact QR */
+  .contact-qr{display:flex;align-items:center;gap:20px;margin:4px 0 24px}
+  .contact-qr .qr-link{flex:0 0 auto;width:148px;margin:0;border-radius:14px;overflow:hidden;background:#fff;line-height:0}
+  .line-qr-svg{display:block;width:100%;height:auto}
+  .contact-qr p{margin:0;color:var(--color-muted);font-size:.92rem;line-height:1.8}
+  .contact-box .button.line{width:100%}
+  @media(max-width:640px){
+    .pc-only{display:none}
+    .contact-qr{flex-direction:column;align-items:flex-start}
+    .case-supplement .case-visual{margin-bottom:16px}
+    .mock-subjects span{padding:4px 11px;font-size:.78rem}
+  }
+
 </style>
